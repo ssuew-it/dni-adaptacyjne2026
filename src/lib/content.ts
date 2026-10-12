@@ -1,5 +1,16 @@
-import type { Locale } from "@/i18n/routing";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { routing, type Locale } from "@/i18n/routing";
 import type { ScheduleData, ScheduleLabels } from "./schedule";
+
+/**
+ * Przeglądarki same pytają o /favicon.ico, /apple-touch-icon.png itp. -
+ * trafia to w [locale] jako „język". Zamiast 500 z importu JSON-a dajemy 404.
+ */
+function checked(locale: string): Locale {
+  if (!hasLocale(routing.locales, locale)) notFound();
+  return locale;
+}
 
 export type StudyMode = "full1" | "full2" | "part";
 
@@ -40,7 +51,7 @@ export type Partner = {
 };
 
 export async function getModes(locale: Locale): Promise<ModeInfo[]> {
-  return (await import(`../../content/${locale}/modes.json`)).default;
+  return (await import(`../../content/${checked(locale)}/modes.json`)).default;
 }
 
 /** Dane harmonogramu (tury, sale, godziny) - wspólne dla wszystkich języków. */
@@ -49,23 +60,23 @@ export async function getScheduleData(): Promise<ScheduleData> {
 }
 
 export async function getScheduleLabels(locale: Locale): Promise<ScheduleLabels> {
-  return (await import(`../../content/${locale}/schedule-labels.json`)).default;
+  return (await import(`../../content/${checked(locale)}/schedule-labels.json`)).default;
 }
 
 export async function getLinks(locale: Locale): Promise<LinkCategory[]> {
-  return (await import(`../../content/${locale}/links.json`)).default;
+  return (await import(`../../content/${checked(locale)}/links.json`)).default;
 }
 
 export async function getFaq(locale: Locale): Promise<FaqItem[]> {
-  return (await import(`../../content/${locale}/faq.json`)).default;
+  return (await import(`../../content/${checked(locale)}/faq.json`)).default;
 }
 
 export async function getTeam(locale: Locale): Promise<TeamMember[]> {
-  return (await import(`../../content/${locale}/team.json`)).default;
+  return (await import(`../../content/${checked(locale)}/team.json`)).default;
 }
 
 export async function getPartners(locale: Locale): Promise<Partner[]> {
-  return (await import(`../../content/${locale}/partners.json`)).default;
+  return (await import(`../../content/${checked(locale)}/partners.json`)).default;
 }
 
 export const EVENT_START = "2026-10-01T00:00:00+02:00";
