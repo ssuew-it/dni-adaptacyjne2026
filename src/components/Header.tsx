@@ -49,6 +49,7 @@ export default function Header({ entries }: { entries: SearchEntry[] }) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
+          prefetch={false}
           className="flex items-center"
           aria-label="Dni Adaptacyjne 2026"
           onClick={() => setMenuOpen(false)}
@@ -119,6 +120,7 @@ export default function Header({ entries }: { entries: SearchEntry[] }) {
                 key={loc}
                 href={pathname}
                 locale={loc}
+                prefetch={false}
                 aria-current={loc === locale ? "true" : undefined}
                 className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors ${
                   loc === locale

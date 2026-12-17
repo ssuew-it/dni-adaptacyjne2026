@@ -108,6 +108,7 @@ export default async function Footer() {
         {" · "}
         <Link
           href="/polityka-prywatnosci"
+          prefetch={false}
           className="underline-offset-2 transition-colors hover:text-violet hover:underline"
         >
           {t("nav.privacy")}

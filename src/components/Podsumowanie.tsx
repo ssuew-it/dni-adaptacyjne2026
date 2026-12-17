@@ -1,11 +1,18 @@
 import { getTranslations } from "next-intl/server";
-import { Camera, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import type { Locale } from "@/i18n/routing";
 import { CONTACT_EMAIL, getPartners, getTeam } from "@/lib/content";
 import HeroDoodles from "./HeroDoodles";
+import MasonryGallery from "./MasonryGallery";
 import PartnersShowcase from "./PartnersShowcase";
 import Reveal from "./Reveal";
 import TeamGrid from "./TeamGrid";
+
+/** Zdjęcia z wydarzenia: /images/web/galeriaNN.webp (ar = szerokość / wysokość). */
+const GALLERY = Array.from({ length: 33 }, (_, i) => ({
+  n: `galeria${String(i + 1).padStart(2, "0")}`,
+  ar: i + 1 === 7 ? 2 / 3 : i + 1 === 11 ? 1.449 : 1.5,
+}));
 
 /** Nagłówek sekcji z gradientową linią (jak na stronie partnerów). */
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -74,18 +81,11 @@ export default async function Podsumowanie({ locale }: { locale: Locale }) {
         </section>
       </Reveal>
 
-      {/* GALERIA (zdjęcia z tegorocznej edycji wkrótce) */}
-      <Reveal>
-        <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
-          <SectionTitle>{t("closing.galleryTitle")}</SectionTitle>
-          <div className="mt-6 flex flex-col items-center gap-4 rounded-tile border-2 border-dashed border-line bg-surface px-6 py-12 text-center">
-            <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-sky-soft text-sky">
-              <Camera size={30} weight="duotone" />
-            </span>
-            <p className="text-lg font-bold">{t("closing.galleryBody")}</p>
-          </div>
-        </section>
-      </Reveal>
+      {/* GALERIA (zdjęcia z tegorocznej edycji) */}
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
+        <SectionTitle>{t("closing.galleryTitle")}</SectionTitle>
+        <MasonryGallery items={GALLERY} />
+      </section>
 
       {/* KONTAKT */}
       <Reveal>

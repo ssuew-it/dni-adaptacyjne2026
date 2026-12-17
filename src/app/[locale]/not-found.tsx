@@ -12,6 +12,7 @@ export default async function NotFound() {
       <p className="mt-2 text-ink-soft">{t("body")}</p>
       <Link
         href="/"
+        prefetch={false}
         className="grad-brand mt-8 inline-flex rounded-full px-6 py-3 text-sm font-bold text-white"
       >
         {t("cta")}

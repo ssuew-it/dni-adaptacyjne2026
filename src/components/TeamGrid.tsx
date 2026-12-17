@@ -17,6 +17,8 @@ export default function TeamGrid({ team }: { team: TeamMember[] }) {
                 <img
                   src={member.photo}
                   alt={member.name}
+                  loading="lazy"
+                  decoding="async"
                   className="size-full object-cover object-[center_60%]"
                   style={
                     member.photoPos
